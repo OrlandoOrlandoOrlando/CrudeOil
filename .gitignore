@@ -2,3 +2,5 @@
 .env
 TODO.md
 megadatabase
+*.png
+__pycache__/

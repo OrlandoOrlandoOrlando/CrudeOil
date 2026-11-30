@@ -1,5 +1,6 @@
 #!.venv/bin/python
 
+import atexit
 import requests
 import argparse
 import requests
@@ -22,12 +23,18 @@ def parse_env(path_to_env):
 env = parse_env(args.path_to_env)
 
 def fetch_EIA_data(route, **query_params):
+	response = recall_http_response(route, query_params)
+	if response is not None:
+		return response
+
 	url = "https://api.eia.gov/v2/"
 	url += route
-	url += "/data"
 	response = requests.get(url, params={"api_key": env["EIA_API_KEY"], **query_params})
 	response.raise_for_status()
-	return response.json()
+
+	data = response.json()
+	store_http_response(route, query_params, data)
+	return data
 
 def init_database():
 	database_con.execute("""
@@ -86,6 +93,7 @@ def test_database_con():
 	store_http_response(route, params, response)
 	assert response == recall_http_response(route, params)
 
-def values_units_from(response):
-	entries = response["response"]["data"]
-	return [float(entry["value"]) for entry in entries], [entry["units"] for entry in entries]
+def cleanup():
+	commit_and_close_database()
+
+atexit.register(cleanup)
