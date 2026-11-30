@@ -1,4 +1,4 @@
-#!.venv/bin/python
+#!.venv/bin/python -i
 
 import main
 import numpy as np
