@@ -6,6 +6,7 @@ import argparse
 import requests
 import sqlite3
 import json
+import time
 
 parser = argparse.ArgumentParser()
 parser.add_argument("path_to_env")
@@ -23,6 +24,7 @@ def parse_env(path_to_env):
 env = parse_env(args.path_to_env)
 
 def fetch_EIA_data(route, **query_params):
+	"""Spits out python dicts for the Json responses"""
 	response = recall_http_response(route, query_params)
 	if response is not None:
 		return response
@@ -40,6 +42,28 @@ def fetch_EIA_data(route, **query_params):
 	data = response.json()
 	store_http_response(route, query_params, data)
 	return data
+
+def fetch_EIA_entries(route, **query_params):
+	"""Uses length and offset to paginate entries and return an array"""
+
+	entries = []
+	start_time = time.monotonic()
+	offset = 0
+	length = 5000
+	query_params["length"] = length
+
+	while True:
+		if time.monotonic() - start_time > 30:
+			raise TimeoutError("Took too long, longer than 30 seconds, to fetch EIA entries")
+
+		query_params["offset"] = offset
+		data = fetch_EIA_data(route, **query_params)["response"]["data"]
+		if not data:
+			break
+		entries.extend(data)
+		offset += length
+
+	return entries
 
 def test_EIA_server():
 	response = requests.get("https://api.eia.gov/v2/petroleum/cons/wpsup/data", params = {
