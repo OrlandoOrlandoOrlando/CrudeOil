@@ -3,38 +3,23 @@
 from typing import Any
 
 import main
-
 from datetime import datetime
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 from scipy.ndimage import gaussian_filter1d
 
-entries = []
 route = "petroleum/cons/wpsup/data"
-query_params: dict[str, Any] = { # typing to make pylance shut up
-	"frequency": "weekly",
+query_params = {
 	"data[0]": "value",
-	"facets[series][]": "WRPUPUS2",
-	# "facets[duoarea][]": "NUS", # National United States
-	# "facets[product][]": "EP00", # Energy Product 00 designates all kinds of petroleum products
-	# "facets[process][]": "VPP", # Volume of Product Provided which is the same as product supplied
-	"sort[0][column]": "period",
-	"sort[0][direction]": "asc",
+	"facets[series][]": "WRPUPUS2", # U.S. Product Supplied of Petroleum Products (Thousand Barrels per Day)
 	"start": "1990-11-09",
-	"end": "2026-11-20"
+	"end": "2021-11-27",
+	"sort[0][column]": "period",
+	"sort[0][direction]": "asc"
 }
 
-offset = 0
-length = 5000
-query_params["length"] = length
-while True:
-	query_params["offset"] = offset
-	data = main.fetch_EIA_data(route, **query_params)["response"]["data"]
-	if not data:
-		break
-	entries.extend(data)
-	offset += length
+entries = main.fetch_EIA_entries(route, **query_params)
 
 # weeks are strings of "YYYY-MM-DD"
 weeks, values, units = [entry["period"] for entry in entries], [float(entry["value"]) for entry in entries], [entry["units"] for entry in entries]
