@@ -36,6 +36,18 @@ def fetch_EIA_data(route, **query_params):
 	store_http_response(route, query_params, data)
 	return data
 
+def test_EIA_server():
+	response = requests.get("https://api.eia.gov/v2/petroleum/cons/wpsup/data", params = {
+		"api_key": env["EIA_API_KEY"],
+		"frequency": "weekly",
+		"data[0]": "value",
+		"facets[series][]": "WRPUPUS2",
+		"length": 1
+	}, timeout = 15)
+
+	if (response.status_code >= 500):
+		print(response.text)
+
 def init_database():
 	database_con.execute("""
 		CREATE TABLE IF NOT EXISTS http_response_cache (
@@ -78,7 +90,7 @@ def commit_and_close_database():
 	database_con.commit()
 	database_con.close()
 
-def test_database_con():
+def test_database():
 	route = "petroleum/sum/sndw"
 	params = {
 		"frequency": "weekly",
