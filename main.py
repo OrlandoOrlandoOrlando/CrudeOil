@@ -30,7 +30,12 @@ def fetch_EIA_data(route, **query_params):
 	url = "https://api.eia.gov/v2/"
 	url += route
 	response = requests.get(url, params={"api_key": env["EIA_API_KEY"], **query_params})
-	response.raise_for_status()
+
+	try:
+		response.raise_for_status()
+	except requests.HTTPError as exception:
+		exception.args = (str(exception).replace(env["EIA_API_KEY"], "REDACTED"),)
+		raise
 
 	data = response.json()
 	store_http_response(route, query_params, data)
