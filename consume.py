@@ -1,16 +1,14 @@
 #!.venv/bin/python -i
 
-from typing import Any
-
 import main
 from datetime import datetime
-import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 from scipy.ndimage import gaussian_filter1d
 
 route = "petroleum/cons/wpsup/data"
 query_params = {
+	"frequency": "weekly",
 	"data[0]": "value",
 	"facets[series][]": "WRPUPUS2", # U.S. Product Supplied of Petroleum Products (Thousand Barrels per Day)
 	"start": "1990-11-09",
