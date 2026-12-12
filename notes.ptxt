@@ -1,0 +1,27 @@
+heres what to go over
+slides
+dataset (number of data points)
+program design
+generate some histograms
+
+this was really good, no big theories. its just plotting a linear regression. lol i am overthinking this shit
+
+
+difference between qualitative and quantitative analysis
+
+maybe also give a polynomial regression
+
+bayesian ridge regression forecast (this is based on an example in class)
+
+
+they then plot their chi squareds
+they also used a MAE format
+
+
+prompt:
+write your code like the others in examples and the previous python scripts using the same methods. write the code in a new file called supply.py make sure it is interactive, and only modify this file
+assume that the supply disposition holds
+Domestic Production + Imports = Refinery Inputs + Exports + Stock Change​
+we can look at the supply, the domestic production + the imports of the us, and we can say that this is the quantity in the market. then we can get the price of petroleum products at the time to find a supply graph that has the price labeld along the y axis, and the quantity labeled around the x axis.
+What we are then going to do is get the quantity and price over every week in the eia database and plot all of the points, then use some sore of line fitting (try different methods linear and polynomial), you are going to fit this line so that we have some kind of curve for supply.
+Now that we have a supply curve you are going to try and make a demand curve using the following strategy. assume that demand can be modeled as the stock change/(domestic production + imports), to get the stock change make sure to use the stock start of the week - stock end of the week. this ratio of change to supply can be thought of as a measure of how much excess supply was not purchased which gives us insight into the demand. It means that if there was an increase in this ratio that demand went down and if there was a decrease the demand went up. this means that we can take the supply curve we used earlier and argue that the market is not in equlibrium and that consumers demand must be shifted to the right or left. Use this to find the demand curve. then plot both the supply and demand curves using the price and quantity.

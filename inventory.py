@@ -49,7 +49,7 @@ def myplt(*styles):
 			case "smooth":
 				smoothed_values = gaussian_filter1d(derivative, sigma=16)
 				plt.plot(weeks, smoothed_values) # type: ignore
-				plt.title("Product Supplied Vs. Time (Smoothed)")
+				plt.title("Inventory Vs. Time (Smoothed)")
 				plt.gca().xaxis.set_major_locator(mdates.MonthLocator(interval=24))
 				plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
 				plt.grid(True, alpha=0.3)
